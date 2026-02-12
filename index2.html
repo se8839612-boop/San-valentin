@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentín - Galería</title>
+    <link rel="stylesheet" href="estilos2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="nav-principal">
+        <div class="logo">💕 San Valentín</div>
+        <ul class="menu-navegacion">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index2.html" class="activo">Galería</a></li>
+            <li><a href="index3.html">Poemas</a></li>
+            <li><a href="index4.html">Juegos</a></li>
+        </ul>
+    </nav>
+
+    <header class="header-galeria">
+        <h1 class="titulo-galeria">Galería de Momentos Románticos</h1>
+        <p>Colección de imágenes y frases de amor</p>
+    </header>
+
+    <main class="galeria-contenedor">
+        <!-- Filtros -->
+        <div class="filtros">
+            <button class="filtro-btn activo" onclick="filtrarGaleria('todos')">Todos</button>
+            <button class="filtro-btn" onclick="filtrarGaleria('corazones')">❤️ Corazones</button>
+            <button class="filtro-btn" onclick="filtrarGaleria('rosas')">🌹 Rosas</button>
+            <button class="filtro-btn" onclick="filtrarGaleria('parejas')">💑 Parejas</button>
+        </div>
+
+        <!-- Grid de Galería -->
+        <div class="grid-galeria" id="grid-galeria">
+            <div class="item-galeria" data-categoria="corazones">
+                <div class="imagen-placeholder corazon-bg">
+                    <span class="emoji-grande">💖</span>
+                </div>
+                <div class="overlay">
+                    <p>"El amor es el idioma que todos entienden"</p>
+                    <button onclick="meGusta(this)">❤️ <span class="contador-likes">0</span></button>
+                </div>
+            </div>
+
+            <div class="item-galeria" data-categoria="rosas">
+                <div class="imagen-placeholder rosa-bg">
+                    <span class="emoji-grande">🌹</span>
+                </div>
+                <div class="overlay">
+                    <p>"Una rosa para otra rosa"</p>
+                    <button onclick="meGusta(this)">❤️ <span class="contador-likes">0</span></button>
+                </div>
+            </div>
+
+            <div class="item-galeria" data-categoria="parejas">
+                <div class="imagen-placeholder pareja-bg">
+                    <span class="emoji-grande">💑</span>
+                </div>
+                <div class="overlay">
+                    <p>"Juntos es mi lugar favorito"</p>
+                    <button onclick="meGusta(this)">❤️ <span class="contador-likes">0</span></button>
+                </div>
+            </div>
+
+            <div class="item-galeria" data-categoria="corazones">
+                <div class="imagen-placeholder corazon-bg2">
+                    <span class="emoji-grande">💕</span>
+                </div>
+                <div class="overlay">
+                    <p>"El amor todo lo puede"</p>
+                    <button onclick="meGusta(this)">❤️ <span class="contador-likes">0</span></button>
+                </div>
+            </div>
+
+            <div class="item-galeria" data-categoria="rosas">
+                <div class="imagen-placeholder rosa-bg2">
+                    <span class="emoji-grande">🌺</span>
+                </div>
+                <div class="overlay">
+                    <p>"El amor florece en todos lados"</p>
+                    <button onclick="meGusta(this)">❤️ <span class="contador-likes">0</span></button>
+                </div>
+            </div>
+
+            <div class="item-galeria" data-categoria="parejas">
+                <div class="imagen-placeholder pareja-bg2">
+                    <span class="emoji-grande">💏</span>
+                </div>
+                <div class="overlay">
+                    <p>"Eres mi hoy y todos mis mañanas"</p>
+                    <button onclick="meGusta(this)">❤️ <span class="contador-likes">0</span></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="cerrarLightbox()">
+        <div class="lightbox-contenido">
+            <span class="cerrar-lightbox">&times;</span>
+            <div class="lightbox-imagen" id="lightbox-imagen"></div>
+            <p class="lightbox-texto" id="lightbox-texto"></p>
+        </div>
+    </div>
+
+    <footer class="footer-principal">
+        <p>Hecho con ❤️ para San Valentín 2026</p>
+        <div class="navegacion-footer">
+            <a href="index.html">Inicio</a> |
+            <a href="index2.html">Galería</a> |
+            <a href="index3.html">Poemas</a> |
+            <a href="index4.html">Juegos</a>
+        </div>
+    </footer>
+
+    <script src="script2.js"></script>
+</body>
+</html>

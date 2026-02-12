@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentín - Poemas</title>
+    <link rel="stylesheet" href="estilos3.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="nav-principal">
+        <div class="logo">💕 San Valentín</div>
+        <ul class="menu-navegacion">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index2.html">Galería</a></li>
+            <li><a href="index3.html" class="activo">Poemas</a></li>
+            <li><a href="index4.html">Juegos</a></li>
+        </ul>
+    </nav>
+
+    <header class="header-poemas">
+        <h1 class="titulo-poemas">Poemas del Corazón</h1>
+        <p>Palabras que enamoran y emocionan</p>
+    </header>
+
+    <main class="contenedor-poemas">
+        <!-- Generador de Poemas -->
+        <section class="generador-poemas">
+            <h2>Crea tu Poema Personalizado</h2>
+            <div class="formulario-poema">
+                <input type="text" id="nombre-amor" placeholder="Nombre de tu amor" class="input-poema">
+                <select id="tipo-poema" class="select-poema">
+                    <option value="romantico">Romántico 💕</option>
+                    <option value="apasionado">Apasionado 🔥</option>
+                    <option value="dulce">Dulce 🍯</option>
+                    <option value="eterno">Eterno 💎</option>
+                </select>
+                <button onclick="generarPoema()" class="btn-generar">✨ Generar Poema</button>
+            </div>
+            <div id="poema-generado" class="poema-resultado"></div>
+        </section>
+
+        <!-- Biblioteca de Poemas -->
+        <section class="biblioteca-poemas">
+            <h2 class="subtitulo-seccion">Colección de Poemas</h2>
+            
+            <div class="poema-card">
+                <div class="poema-icono">🌹</div>
+                <h3>La Rosa y el Amor</h3>
+                <div class="poema-contenido">
+                    <p>Como rosa en el jardín,</p>
+                    <p>tu belleza sin fin,</p>
+                    <p>en cada pétalo guardo</p>
+                    <p>mi más dulce tesoro.</p>
+                </div>
+                <button onclick="copiarPoema(this)" class="btn-copiar">📋 Copiar</button>
+            </div>
+
+            <div class="poema-card">
+                <div class="poema-icono">⭐</div>
+                <h3>Bajo las Estrellas</h3>
+                <div class="poema-contenido">
+                    <p>Si las estrellas fueran poemas,</p>
+                    <p>escribiría tu nombre en cada una,</p>
+                    <p>para que el universo entero sepa</p>
+                    <p>que eres mi única fortuna.</p>
+                </div>
+                <button onclick="copiarPoema(this)" class="btn-copiar">📋 Copiar</button>
+            </div>
+
+            <div class="poema-card">
+                <div class="poema-icono">💘</div>
+                <h3>Flecha de Cupido</h3>
+                <div class="poema-contenido">
+                    <p>No fue una flecha,</p>
+                    <p>fue tu mirada,</p>
+                    <p>la que a mi corazón</p>
+                    <p>llegó y conquistó.</p>
+                </div>
+                <button onclick="copiarPoema(this)" class="btn-copiar">📋 Copiar</button>
+            </div>
+
+            <div class="poema-card">
+                <div class="poema-icono">🌊</div>
+                <h3>Mar de Emociones</h3>
+                <div class="poema-contenido">
+                    <p>Eres el océano donde quiero nadar,</p>
+                    <p>la marea que me hace suspirar,</p>
+                    <p>en tus olas quiero sumergirme,</p>
+                    <p>y en tu amor eternamente vivirme.</p>
+                </div>
+                <button onclick="copiarPoema(this)" class="btn-copiar">📋 Copiar</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-principal">
+        <p>Hecho con ❤️ para San Valentín 2026</p>
+        <div class="navegacion-footer">
+            <a href="index.html">Inicio</a> |
+            <a href="index2.html">Galería</a> |
+            <a href="index3.html">Poemas</a> |
+            <a href="index4.html">Juegos</a>
+        </div>
+    </footer>
+
+    <script src="script3.js"></script>
+</body>
+</html>

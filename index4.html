@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Valentín - Juegos</title>
+    <link rel="stylesheet" href="estilos4.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="nav-principal">
+        <div class="logo">💕 San Valentín</div>
+        <ul class="menu-navegacion">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index2.html">Galería</a></li>
+            <li><a href="index3.html">Poemas</a></li>
+            <li><a href="index4.html" class="activo">Juegos</a></li>
+        </ul>
+    </nav>
+
+    <header class="header-juegos">
+        <h1 class="titulo-juegos">Juegos del Corazón</h1>
+        <p>Diviértete y celebra el amor</p>
+    </header>
+
+    <main class="contenedor-juegos">
+        <!-- Juego 1: Atrapa los Corazones -->
+        <section class="juego-card">
+            <div class="juego-header">
+                <span class="juego-icono">💝</span>
+                <h2>Atrapa los Corazones</h2>
+            </div>
+            <div class="juego-area" id="juego-atrapa">
+                <div class="puntuacion">Puntos: <span id="puntos-atrapa">0</span></div>
+                <div class="area-juego" id="area-atrapa">
+                    <p class="instrucciones">Haz clic en los corazones que caen antes de que desaparezcan</p>
+                    <button onclick="iniciarAtrapa()" class="btn-jugar">▶️ Jugar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Juego 2: Memoria del Amor -->
+        <section class="juego-card">
+            <div class="juego-header">
+                <span class="juego-icono">🧩</span>
+                <h2>Memoria del Amor</h2>
+            </div>
+            <div class="juego-area">
+                <div class="puntuacion">Movimientos: <span id="movimientos-memoria">0</span></div>
+                <div class="tablero-memoria" id="tablero-memoria">
+                    <!-- Las cartas se generan con JS -->
+                </div>
+                <button onclick="iniciarMemoria()" class="btn-jugar">🔄 Nuevo Juego</button>
+            </div>
+        </section>
+
+        <!-- Juego 3: Ruleta del Amor -->
+        <section class="juego-card">
+            <div class="juego-header">
+                <span class="juego-icono">🎡</span>
+                <h2>Ruleta del Amor</h2>
+            </div>
+            <div class="juego-area ruleta-area">
+                <div class="ruleta-container">
+                    <div class="ruleta" id="ruleta">
+                        <div class="opcion-ruleta" style="--i:0">💋 Beso</div>
+                        <div class="opcion-ruleta" style="--i:1">🤗 Abrazo</div>
+                        <div class="opcion-ruleta" style="--i:2">💝 Regalo</div>
+                        <div class="opcion-ruleta" style="--i:3">🌹 Flor</div>
+                        <div class="opcion-ruleta" style="--i:4">💌 Carta</div>
+                        <div class="opcion-ruleta" style="--i:5">🍫 Chocolate</div>
+                    </div>
+                    <div class="flecha-ruleta">▼</div>
+                </div>
+                <button onclick="girarRuleta()" class="btn-jugar btn-girar">🎰 Girar</button>
+                <div id="resultado-ruleta" class="resultado-ruleta"></div>
+            </div>
+        </section>
+
+        <!-- Juego 4: Calculadora del Amor -->
+        <section class="juego-card">
+            <div class="juego-header">
+                <span class="juego-icono">💕</span>
+                <h2>Calculadora del Amor</h2>
+            </div>
+            <div class="juego-area">
+                <div class="calculadora-amor">
+                    <input type="text" id="nombre1" placeholder="Tu nombre" class="input-amor">
+                    <span class="mas">+</span>
+                    <input type="text" id="nombre2" placeholder="Nombre de tu crush" class="input-amor">
+                    <button onclick="calcularAmor()" class="btn-calcular">💘 Calcular</button>
+                    <div id="resultado-amor" class="resultado-amor"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-principal">
+        <p>Hecho con ❤️ para San Valentín 2026</p>
+        <div class="navegacion-footer">
+            <a href="index.html">Inicio</a> |
+            <a href="index2.html">Galería</a> |
+            <a href="index3.html">Poemas</a> |
+            <a href="index4.html">Juegos</a>
+        </div>
+    </footer>
+
+    <script src="script4.js"></script>
+</body>
+</html>

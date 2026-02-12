@@ -1,0 +1,406 @@
+:root {
+    --color-primario: #e91e63;
+    --color-secundario: #ad1457;
+    --color-rosa: #f48fb1;
+    --color-rosa-claro: #fce4ec;
+    --color-dorado: #ffd700;
+    --color-oscuro: #2c3e50;
+    --fuente-titulo: 'Dancing Script', cursive;
+    --fuente-texto: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    color: var(--color-oscuro);
+    min-height: 100vh;
+}
+
+/* Navegación */
+.nav-principal {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 20px rgba(233, 30, 99, 0.1);
+    z-index: 1000;
+}
+
+.logo {
+    font-family: var(--fuente-titulo);
+    font-size: 2rem;
+    color: var(--color-primario);
+    font-weight: 700;
+}
+
+.menu-navegacion {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.menu-navegacion a {
+    text-decoration: none;
+    color: var(--color-oscuro);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.menu-navegacion a:hover,
+.menu-navegacion a.activo {
+    background: linear-gradient(135deg, #e91e63 0%, #f48fb1 100%);
+    color: white;
+}
+
+/* Header */
+.header-juegos {
+    margin-top: 80px;
+    padding: 3rem 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, #e91e63 0%, #f48fb1 100%);
+    color: white;
+}
+
+.titulo-juegos {
+    font-family: var(--fuente-titulo);
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Contenedor Juegos */
+.contenedor-juegos {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 2rem;
+}
+
+.juego-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.juego-card:hover {
+    transform: translateY(-5px);
+}
+
+.juego-header {
+    background: linear-gradient(135deg, #e91e63 0%, #ad1457 100%);
+    color: white;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.juego-icono {
+    font-size: 2.5rem;
+}
+
+.juego-header h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.8rem;
+}
+
+.juego-area {
+    padding: 2rem;
+    min-height: 300px;
+    position: relative;
+}
+
+.puntuacion {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-primario);
+    margin-bottom: 1rem;
+}
+
+/* Juego Atrapa */
+.area-juego {
+    position: relative;
+    height: 250px;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.instrucciones {
+    text-align: center;
+    padding: 1rem;
+    color: #666;
+}
+
+.corazon-cayendo {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    animation: caer 3s linear forwards;
+    user-select: none;
+}
+
+@keyframes caer {
+    from { top: -50px; }
+    to { top: 100%; }
+}
+
+/* Juego Memoria */
+.tablero-memoria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    max-width: 400px;
+    margin: 0 auto 1rem;
+}
+
+.carta-memoria {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #e91e63 0%, #ad1457 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.carta-memoria:hover {
+    transform: scale(1.05);
+}
+
+.carta-memoria.volteada {
+    background: white;
+    border: 2px solid var(--color-primario);
+    transform: rotateY(180deg);
+}
+
+.carta-memoria.acertada {
+    background: #2ecc71;
+    animation: pulsar 0.5s ease;
+}
+
+@keyframes pulsar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Ruleta */
+.ruleta-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ruleta-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin-bottom: 1rem;
+}
+
+.ruleta {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid var(--color-primario);
+    transition: transform 4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.opcion-ruleta {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    background: var(--color);
+    transform-origin: 100% 100%;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.opcion-ruleta:nth-child(1) { background: #ff6b6b; transform: rotate(0deg); }
+.opcion-ruleta:nth-child(2) { background: #4ecdc4; transform: rotate(60deg); }
+.opcion-ruleta:nth-child(3) { background: #45b7d1; transform: rotate(120deg); }
+.opcion-ruleta:nth-child(4) { background: #96ceb4; transform: rotate(180deg); }
+.opcion-ruleta:nth-child(5) { background: #ffeaa7; transform: rotate(240deg); }
+.opcion-ruleta:nth-child(6) { background: #dfe6e9; transform: rotate(300deg); }
+
+.flecha-ruleta {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: var(--color-primario);
+    z-index: 10;
+}
+
+.resultado-ruleta {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--color-rosa-claro);
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--color-primario);
+    display: none;
+}
+
+.resultado-ruleta.visible {
+    display: block;
+    animation: aparecer 0.5s ease;
+}
+
+/* Calculadora del Amor */
+.calculadora-amor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.input-amor {
+    width: 100%;
+    max-width: 300px;
+    padding: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.mas {
+    font-size: 2rem;
+    color: var(--color-primario);
+    font-weight: bold;
+}
+
+.btn-calcular {
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #e91e63 0%, #ad1457 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-calcular:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(233, 30, 99, 0.3);
+}
+
+.resultado-amor {
+    margin-top: 1rem;
+    text-align: center;
+    display: none;
+}
+
+.resultado-amor.visible {
+    display: block;
+    animation: aparecer 0.5s ease;
+}
+
+.porcentaje-amor {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    font-family: var(--fuente-titulo);
+}
+
+.mensaje-amor {
+    font-size: 1.2rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+/* Botones generales */
+.btn-jugar {
+    padding: 0.8rem 2rem;
+    background: var(--color-primario);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+}
+
+.btn-jugar:hover {
+    background: var(--color-secundario);
+    transform: translateY(-2px);
+}
+
+.btn-girar {
+    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+    color: var(--color-oscuro);
+}
+
+/* Footer */
+.footer-principal {
+    background: var(--color-oscuro);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.navegacion-footer {
+    margin-top: 1rem;
+}
+
+.navegacion-footer a {
+    color: var(--color-rosa);
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+
+.navegacion-footer a:hover {
+    color: white;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+    .contenedor-juegos {
+        grid-template-columns: 1fr;
+    }
+    .titulo-juegos { font-size: 2.5rem; }
+}
